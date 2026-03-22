@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA-Gateway | Tri de CVs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-anim"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-microchip"></i> IA-Gateway ATS</h1>
+            <p>Système intelligent de tri de CVs avec apprentissage actif</p>
+        </header>
+
+        <section class="config-section glass-panel">
+            <h2><i class="fa-solid fa-briefcase"></i> 1. Critères de Recherche</h2>
+            <div class="input-group">
+                <label for="job-description">Description du poste visé</label>
+                <textarea id="job-description" rows="4" placeholder="Ex: Développeur Python Backend avec de l'expérience en FastAPI et bases de données..."></textarea>
+            </div>
+            <button id="btn-analyze" class="primary-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Lancer l'Analyse IA</button>
+            <div id="loading-overlay" class="hidden">
+                 <div class="spinner"></div>
+                 <p>Gemini Pro analyse les CVs...</p>
+            </div>
+        </section>
+
+        <section class="upload-section glass-panel">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> 2. Ajouter des Candidatures (PDF)</h2>
+            <div class="drop-zone" id="drop-zone">
+                <i class="fa-solid fa-file-pdf"></i>
+                <p>Glissez et déposez vos fichiers PDF ici ou <span>cliquez pour parcourir</span></p>
+                <input type="file" id="file-input" multiple accept="application/pdf" class="hidden">
+            </div>
+            <div id="upload-status"></div>
+        </section>
+
+        <section class="results-section">
+            <h2><i class="fa-solid fa-ranking-star"></i> 3. Résultats du Tri</h2>
+            <div class="cv-grid" id="cv-grid">
+                <!-- Les cartes de CVs s'afficheront ici -->
+                <p class="empty-state">Aucun CV analysé. Uploadez des CVs et définissez les critères de recherche.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

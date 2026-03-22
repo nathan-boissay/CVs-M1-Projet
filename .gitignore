@@ -1,0 +1,18 @@
+# Environnement virtuel
+venv/
+env/
+
+# Variables d'environnement / Sécurité API 
+# (Ne JAMAIS commiter ce fichier !)
+.env
+
+# Fichiers de la base de données locale (Sauf si vous voulez publier des données de test)
+# cv_sorting_app.db
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Fichiers de test & Logs
+*.pdf
+*.log
